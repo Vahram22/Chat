@@ -1,0 +1,316 @@
+/* Հիմնական կարգավորումներ */
+/* Հիմնական կարգավորումներ */
+:root {
+  --primary-color: #4a7c59;
+  --secondary-color: #8fbc94;
+  --bg-color: #f0f4f1;
+  --user-msg-bg: #dcf8c6;
+  --ai-msg-bg: #ffffff;
+  --text-color: #333;
+  --transition: all 0.3s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Ֆոնը դնում ենք body-ի վրա, որ ծածկի ամբողջ էկրանը */
+  background: linear-gradient(135deg, #8fbc94 0%, #4a7c59 100%) no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Գրանցման և Մուտքի էջ */
+.Register {
+  display: flex;
+  min-height: 90vh;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.R_div {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+
+.RForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.RForm input {
+  padding: 12px 15px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  outline: none;
+}
+
+.R_button {
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Չատի հիմնական կոնտեյները */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* --- ԱԴԱՊՏԱՑԻԱ ՀԱՄԱԿԱՐԳՉԻ ՀԱՄԱՐ (Desktop) --- */
+@media screen and (min-width: 769px) {
+  .R_div {
+    max-width: 500px;
+    padding: 60px;
+  }
+
+  .R_div h2 {
+    font-size: 2.5rem;
+  }
+
+  .chat-container {
+    max-width: 1000px;
+    height: 90vh;
+    margin: 5vh auto; /* Կենտրոնացնում ենք էկրանի մեջտեղում */
+    border-radius: 20px;
+  }
+}
+
+
+.R_div h2 {
+  color: var(--primary-color);
+  margin-bottom: 30px;
+}
+
+
+
+.RForm input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 8px rgba(143, 188, 148, 0.4);
+}
+
+
+.R_button:hover {
+  background-color: #3a6347;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.Left_button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid white;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: var(--transition);
+}
+
+.Left_button:hover {
+  background: white;
+  color: var(--primary-color);
+}
+
+/* Չատի հիմնական կոնտեյները */
+
+
+header {
+  padding: 20px;
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.logout-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* Չատի պատուհանը */
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #f9fbf9;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 12px 18px;
+  border-radius: 15px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  animation: messageSlide 0.3s ease-out;
+}
+
+@keyframes messageSlide {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.message.user {
+  align-self: flex-end;
+  background-color: var(--user-msg-bg);
+  border-bottom-right-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background-color: var(--ai-msg-bg);
+  border-bottom-left-radius: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+}
+
+/* Մուտքագրման դաշտ */
+.input-area {
+  padding: 20px;
+  display: flex;
+  gap: 10px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.Chat_input {
+  flex: 1;
+  padding: 12px 20px;
+  border: 2px solid #eee;
+  border-radius: 25px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.Chat_input:focus {
+  border-color: var(--secondary-color);
+}
+
+.Send_button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.Send_button:hover:not(:disabled) {
+  transform: rotate(15deg) scale(1.1);
+  background-color: var(--secondary-color);
+}
+
+.Send_button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Loading անիմացիա */
+.loading {
+  font-style: italic;
+  color: #888;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}
+
+/* Scrollbar-ի գեղեցկացում */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 10px;
+}
+
+/* --- ՔԱՅԼ 1. ԱՎԵԼԱՑՆԵԼ ՄԻԱՅՆ ՀԱՄԱԿԱՐԳՉԻ ՀԱՄԱՐ (DESKTOP) --- */
+@media screen and (min-width: 769px) {
+  
+  /* Մուտքի պատուհանը մեծացնում ենք և կենտրոնացնում */
+  .R_div {
+    max-width: 500px; /* Հեռախոսի վրա 400 էր, այստեղ դարձրինք 500 */
+    padding: 60px;    /* Ավելի շատ տեղ շուրջը */
+  }
+
+  .R_div h2 {
+    font-size: 2.3rem; /* Վերնագիրը ավելի մեծ */
+  }
+
+  .RForm input {
+    width: 280px;
+    padding: 15px 20px; /* Ավելի լայն ինփութներ */
+    font-size: 1rem;
+  }
+
+  .R_button {
+    font-size: 1.1rem;
+    padding: 15px;
+  }
+
+  /* Չատի պատուհանը մեծացնում ենք համակարգչի վրա */
+  .chat-container {
+    max-width: 1000px; /* 800-ից դարձրինք 1000 */
+    height: 90vh;      /* Էկրանից մի քիչ փոքր, որ օդ շնչի */
+    margin: 30px auto; /* Կենտրոնում դնել */
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .message {
+    font-size: 1.1rem; /* Տեքստը ավելի ընթեռնելի */
+    max-width: 65%;
+  }
+
+  header {
+    padding: 25px 40px;
+    font-size: 1.3rem;
+  }
+}
